@@ -244,16 +244,6 @@
     ],
     "checkedAt": "2026-10-11T21:14:40Z"
   },
-  "tokenlab-world-generation": {
-    "status": "available",
-    "models": [
-      "marble-1.0-draft",
-      "marble-1.1",
-      "marble-1.1-plus",
-      "marble-1.0"
-    ],
-    "checkedAt": "2026-10-11T21:14:40Z"
-  },
   "tokenlab-decisions": {
     "status": "available",
     "models": [

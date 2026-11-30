@@ -40,7 +40,7 @@ Turn a workload into a routing policy: which route serves which request, what ea
 - Do not fall back on `400` contract errors, `401`/`403`, or `402 insufficient_balance`; fix the request, key, or balance.
 - Never fall back after streaming output started or after an async task was accepted. That would duplicate the work and the charge.
 - A fallback must keep the request semantics: protocol, tools, structured output, media inputs, safety settings. If the next route cannot, stop and ask.
-- Paid media (video, 3D, worlds, music) fallbacks need explicit user approval; each retry is a new charge.
+- Paid media (video, 3D, music) fallbacks need explicit user approval; each retry is a new charge.
 - Decision models (`systemone`) are never in a chat fallback chain. Compare decision routes on measured task error on the user's labeled cases; a zero output price does not mean zero output tokens.
 
 ## Output format

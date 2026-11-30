@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.4",
+  "version": "0.3.0",
   "repository": "https://github.com/hedging8563/tokenlab-skills",
   "groups": [
     {
@@ -54,11 +54,10 @@
     },
     {
       "id": "3d",
-      "title": "3D and worlds",
-      "description": "Downloadable 3D assets and explorable worlds.",
+      "title": "3D",
+      "description": "Downloadable 3D assets from an image or text.",
       "skills": [
-        "tokenlab-image-to-3d-asset",
-        "tokenlab-world-generation"
+        "tokenlab-image-to-3d-asset"
       ]
     },
     {
@@ -1108,41 +1107,6 @@
         {
           "id": "meshy-6",
           "use": "Alternative (not live-tested)"
-        }
-      ]
-    },
-    {
-      "id": "tokenlab-world-generation",
-      "group": "3d",
-      "summary": "Text, image, or video to an explorable 3D world.",
-      "operations": [
-        "world-generation"
-      ],
-      "endpoints": [
-        "/v1/worlds/generations"
-      ],
-      "mcpTools": [
-        "create_world",
-        "get_world_status",
-        "get_task_status"
-      ],
-      "path": "skills/tokenlab-world-generation",
-      "preferredModels": [
-        {
-          "id": "marble-1.0-draft",
-          "use": "Draft a layout or idea"
-        },
-        {
-          "id": "marble-1.1",
-          "use": "Final world (not live-tested)"
-        },
-        {
-          "id": "marble-1.1-plus",
-          "use": "Large outdoor or indoor space (not live-tested)"
-        },
-        {
-          "id": "marble-1.0",
-          "use": "Final world, earlier tier (not live-tested)"
         }
       ]
     },

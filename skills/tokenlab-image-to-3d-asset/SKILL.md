@@ -1,6 +1,6 @@
 ---
 name: tokenlab-image-to-3d-asset
-description: "Turn a product photo, a concept image, or a text description into a downloadable 3D model (GLB and other formats) with TokenLab 3D models. Use when the user says \"make a 3D model of this\", \"turn this photo into a GLB\", \"3D asset for my game\", \"3D version of my product for AR\", \"text to 3D\", or \"I need a mesh of a chair\". Prepares a clean single-object input, runs the async job, and returns the model file URLs. For a whole explorable scene or room instead of one object, use tokenlab-world-generation. To clean up the source photo first, use tokenlab-product-photography."
+description: "Turn a product photo, a concept image, or a text description into a downloadable 3D model (GLB and other formats) with TokenLab 3D models. Use when the user says \"make a 3D model of this\", \"turn this photo into a GLB\", \"3D asset for my game\", \"3D version of my product for AR\", \"text to 3D\", or \"I need a mesh of a chair\". Prepares a clean single-object input, runs the async job, and returns the model file URLs. To clean up the source photo first, use tokenlab-product-photography."
 license: MIT
 metadata:
   category: 3d
@@ -86,6 +86,5 @@ Body examples (take `MODEL_ID` from the Models list above):
 ## Related skills
 
 - `tokenlab-run`: the call, poll, and result mechanics.
-- `tokenlab-world-generation`: an explorable scene instead of one object.
 - `tokenlab-product-photography`: a clean product shot to use as input.
 - `tokenlab-edit-image`: remove a background or extra objects first.

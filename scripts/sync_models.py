@@ -52,7 +52,7 @@ SCENE = {
     'text-to-video': 'video', 'image-to-video': 'video', 'reference-to-video': 'video',
     'start-end-to-video': 'video', 'video-to-video': 'video', 'video-extension': 'video',
     'motion-control': 'video', 'music': 'music', 'text-to-3d': '3d', 'image-to-3d': '3d',
-    'world-generation': '3d', 'tts': 'tts', 'stt': 'stt', 'translation': 'translation',
+    'tts': 'tts', 'stt': 'stt', 'translation': 'translation',
     'systemone': 'decision', 'embedding': 'embedding', 'rerank': 'rerank',
 }
 

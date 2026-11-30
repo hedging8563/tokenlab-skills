@@ -70,10 +70,9 @@ The [Sync model defaults](.github/workflows/sync-models.yml) workflow runs it da
 - [`tokenlab-transcribe-and-subtitle`](skills/tokenlab-transcribe-and-subtitle/) - Audio or video to transcripts, SRT/VTT subtitles, and translations.
 - [`tokenlab-music`](skills/tokenlab-music/) - Songs, instrumentals, and sound effects from a brief.
 
-**3D and worlds** - Downloadable 3D assets and explorable worlds.
+**3D** - Downloadable 3D assets from an image or text.
 
 - [`tokenlab-image-to-3d-asset`](skills/tokenlab-image-to-3d-asset/) - Image or text to a downloadable 3D model (GLB and more).
-- [`tokenlab-world-generation`](skills/tokenlab-world-generation/) - Text, image, or video to an explorable 3D world.
 
 **Decisions** - Typed yes/no, choice, and score answers for agent branches.
 
@@ -135,7 +134,7 @@ The bundled helpers send `X-TokenLab-Client-Source` so TokenLab can count which 
 
 The plugin bundles two optional MCP connections:
 
-- `tokenlab-stdio` runs the published `@tokenlabai/mcp-server` over stdio. It uses the `core` tool profile by default, so outcome skills can call `create_image`, `create_video`, `create_music`, `create_3d_model`, `create_speech`, `evaluate_decisions`, `get_task_status`, and the other credentialed tools. Set `TOKENLAB_API_KEY` for those calls. Set `TOKENLAB_MCP_TOOL_PROFILE=catalog` for read-only model discovery, or `full` for world generation, webhooks, and batch tools. Restart Claude Code after you change it. The profile uses Claude Code's [environment-variable default syntax](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcpjson). Changing the profile does not grant API permissions.
+- `tokenlab-stdio` runs the published `@tokenlabai/mcp-server` over stdio. It uses the `core` tool profile by default, so outcome skills can call `create_image`, `create_video`, `create_music`, `create_3d_model`, `create_speech`, `evaluate_decisions`, `get_task_status`, and the other credentialed tools. Set `TOKENLAB_API_KEY` for those calls. Set `TOKENLAB_MCP_TOOL_PROFILE=catalog` for read-only model discovery, or `full` for webhooks and batch tools. Restart Claude Code after you change it. The profile uses Claude Code's [environment-variable default syntax](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcpjson). Changing the profile does not grant API permissions.
 - `tokenlab-hosted-model-explorer` connects to the public hosted Model Explorer over Streamable HTTP. It is read-only and holds no API key.
 
 The plugin and the Skills CLI are alternative ways to load the same skills. Neither changes the client's default model provider. To use TokenLab as a model provider, see the API integration skill's [Codex](skills/tokenlab-api-integration/references/codex_setup.md), [Claude Code](skills/tokenlab-api-integration/references/claude_setup.md), [OpenCode](skills/tokenlab-api-integration/references/opencode_setup.md), [Pi](skills/tokenlab-api-integration/references/pi_setup.md), and [Hermes](skills/tokenlab-api-integration/references/hermes_setup.md) setup references.
