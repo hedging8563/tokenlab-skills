@@ -62,14 +62,6 @@ Written for Tripo:
 {"model": "MODEL_ID", "prompt": "the object in the photo", "image_url": "https://..."}
 ```
 
-## Worlds: `/v1/worlds/generations` (async)
-
-Written for Marble (draft tier):
-
-```json
-{"model": "MODEL_ID", "prompt": "a quiet coastal town at sunset"}
-```
-
 ## Speech: `/v1/audio/speech` (returns audio bytes)
 
 Written for Grok TTS. `voice` values are per model; take them from the contract.

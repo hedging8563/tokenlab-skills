@@ -1,6 +1,6 @@
 ---
 name: tokenlab-api-integration
-description: "Write runnable application code that calls TokenLab (formerly LemonData): Chat Completions, Responses, Anthropic Messages, Gemini, images, video, music, 3D, worlds, speech, transcription, files, embeddings, rerank, translation, System One decisions, and async tasks, in Python, JavaScript, Go, PHP, or cURL. Also sets up Codex, Claude Code, OpenCode, Pi, or Hermes to use TokenLab as the model provider. Use when the user says \"integrate TokenLab\", \"add a TokenLab call to my app\", \"use TokenLab in Codex or Claude Code\", or \"handle TokenLab async tasks in code\". To run one request now, use tokenlab-run. To choose models, use tokenlab-model-picker. To move an existing OpenAI-compatible app, use tokenlab-openai-compatible-migration."
+description: "Write runnable application code that calls TokenLab (formerly LemonData): Chat Completions, Responses, Anthropic Messages, Gemini, images, video, music, 3D, speech, transcription, files, embeddings, rerank, translation, System One decisions, and async tasks, in Python, JavaScript, Go, PHP, or cURL. Also sets up Codex, Claude Code, OpenCode, Pi, or Hermes to use TokenLab as the model provider. Use when the user says \"integrate TokenLab\", \"add a TokenLab call to my app\", \"use TokenLab in Codex or Claude Code\", or \"handle TokenLab async tasks in code\". To run one request now, use tokenlab-run. To choose models, use tokenlab-model-picker. To move an existing OpenAI-compatible app, use tokenlab-openai-compatible-migration."
 license: MIT
 metadata:
   category: coding
@@ -89,7 +89,7 @@ Do not deploy, write production keys, or send paid generation requests unless th
 | Anthropic Messages | `POST /v1/messages` | sync or SSE |
 | Gemini | `POST /v1beta/models/{model}:generateContent`, `:streamGenerateContent` | JSON or Gemini SSE |
 | Images | `POST /v1/images/generations`, `/edits`, `/variations` | sync or async, per response |
-| Video, music, 3D, worlds | `POST /v1/videos/generations`, `/v1/music/generations`, `/v1/3d/generations`, `/v1/worlds/generations` | async |
+| Video, music, 3D | `POST /v1/videos/generations`, `/v1/music/generations`, `/v1/3d/generations` | async |
 | Task status / cancel | `GET` / `DELETE /v1/tasks/{id}` | poll / cancel |
 | Speech | `POST /v1/audio/speech` | audio bytes |
 | Transcription | `POST /v1/audio/transcriptions` | multipart; sync or async |
@@ -102,7 +102,7 @@ The table does not define model parameters. Image sizes, video durations, refere
 
 ## Rules for the code
 
-**Async results.** Video, music, 3D, and worlds are always async. Images and transcriptions can be either; decide from the response.
+**Async results.** Video, music, and 3D are always async. Images and transcriptions can be either; decide from the response.
 - Raw HTTP: read top-level `id` / `task_id`, `poll_url`, and `status`. MCP tool results wrap the raw body in `response` and add `delivery` (`mode`, `task_id`, `status`, `poll_url`, `terminal`).
 - Follow `poll_url`; fall back to `/v1/tasks/{id}`. `pending` and `processing` are not terminal; `completed` and `failed` are. Compatibility endpoints can also return `succeeded`, `cancelled`, or `expired`.
 - Use a bounded interval, an overall timeout, and AbortSignal or context cancellation. Retry status reads a few times on transient errors only. Never resubmit a create request because waiting failed. On timeout, return the latest status so the caller can resume.
@@ -112,7 +112,7 @@ The table does not define model parameters. Image sizes, video durations, refere
 - `model_not_found`: re-discover, or use `did_you_mean` only with the user's consent.
 - `invalid_request` / `unsupported_parameter`: fix the field the contract names. Never drop history, tool calls, thinking signatures, or media to get HTTP 200.
 - 429: wait `Retry-After` / `retry_after`, then send the same request.
-- 5xx: for reads and chat, retry a bounded number of times when the body says `retryable: true`. For a media create request (image, video, music, 3D, world), retry only when the body says `retryable: true` and no task ID came back. A timeout or broken connection on a create request may already have started a paid task: do not resend; surface it to the user.
+- 5xx: for reads and chat, retry a bounded number of times when the body says `retryable: true`. For a media create request (image, video, music, 3D), retry only when the body says `retryable: true` and no task ID came back. A timeout or broken connection on a create request may already have started a paid task: do not resend; surface it to the user.
 - `all_channels_failed` / `model_unavailable` with `retryable: false`: do not repeat; let the user choose another model.
 - `insufficient_balance`: tell the user. 401/403: fix the key or permission; do not retry or switch models.
 
@@ -142,7 +142,7 @@ Each helper is Python 3.11+ with no extra dependencies. Preview first; add `--ap
 
 ## MCP and the DeepSeek Harness bundle
 
-The TokenLab MCP server (`@tokenlabai/mcp-server`) uses the `core` tool profile by default: discovery, chat, media, speech, transcription, files, tasks, embeddings, rerank, translation, and `evaluate_decisions`. `catalog` is read-only discovery; `full` adds worlds, batches, webhooks, and Seedance materials. Webhook tools need a separate `TOKENLAB_MANAGEMENT_TOKEN`; a management token and an inference key do not replace each other.
+The TokenLab MCP server (`@tokenlabai/mcp-server`) uses the `core` tool profile by default: discovery, chat, media, speech, transcription, files, tasks, embeddings, rerank, translation, and `evaluate_decisions`. `catalog` is read-only discovery; `full` adds batches, webhooks, and Seedance materials. Webhook tools need a separate `TOKENLAB_MANAGEMENT_TOKEN`; a management token and an inference key do not replace each other.
 
 For the public `@tokenlabai/dsh-provider` bundle, check the npm version, the pinned MCP version, and the Harness peers. Keep Responses, Messages, and Chat as three separate routes. Decision models go through MCP `evaluate_decisions`, not the chat model list or the async waiter. Harness filters inherited credential variables, so the bundle must pass them to the MCP child process explicitly.
 

@@ -41,7 +41,7 @@ Turn an outcome into a short list of live TokenLab model IDs. Work in three step
 | Move a character like a reference clip | `motion-control` | `tokenlab-motion-control` |
 | Speech from text / text from speech | `tts` / `stt` | `tokenlab-voiceover`, `tokenlab-transcribe-and-subtitle` |
 | Song, instrumental, sound effect | `music` | `tokenlab-music` |
-| 3D asset / explorable world | `text-to-3d`, `image-to-3d` / `world-generation` | `tokenlab-image-to-3d-asset`, `tokenlab-world-generation` |
+| 3D asset | `text-to-3d`, `image-to-3d` | `tokenlab-image-to-3d-asset` |
 | Typed yes/no, choice, or score | `systemone` | `tokenlab-decisions` |
 | Text translation | `translation` | `tokenlab-transcribe-and-subtitle` |
 | Chat, coding, agent loop | chat formats | `tokenlab-api-integration`, `tokenlab-native-endpoints` |

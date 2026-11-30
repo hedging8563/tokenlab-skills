@@ -48,11 +48,10 @@
       ]
     },
     {
-      "title": "3D and worlds",
-      "description": "Downloadable 3D assets and explorable worlds.",
+      "title": "3D",
+      "description": "Downloadable 3D assets from an image or text.",
       "skills": [
-        "tokenlab-image-to-3d-asset",
-        "tokenlab-world-generation"
+        "tokenlab-image-to-3d-asset"
       ]
     },
     {

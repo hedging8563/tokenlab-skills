@@ -1,6 +1,6 @@
 ---
 name: tokenlab-run
-description: "The execution contract for every TokenLab media and decision call: read the model contract, pick the operation, estimate cost, upload or link inputs, call the endpoint, wait for async tasks, and read the result URLs. Use when an agent must actually run a TokenLab image, video, music, 3D, world, speech, transcription, or System One request, when a call fails with unsupported_parameter or a contract error, or when a task never seems to finish. Other tokenlab-* outcome skills call this one for the mechanics. To choose which model to use, use tokenlab-model-picker. To write production integration code in an app, use tokenlab-api-integration."
+description: "The execution contract for every TokenLab media and decision call: read the model contract, pick the operation, estimate cost, upload or link inputs, call the endpoint, wait for async tasks, and read the result URLs. Use when an agent must actually run a TokenLab image, video, music, 3D, speech, transcription, or System One request, when a call fails with unsupported_parameter or a contract error, or when a task never seems to finish. Other tokenlab-* outcome skills call this one for the mechanics. To choose which model to use, use tokenlab-model-picker. To write production integration code in an app, use tokenlab-api-integration."
 license: MIT
 metadata:
   category: foundation
@@ -21,8 +21,8 @@ Run one TokenLab request correctly: right model, right operation, right fields, 
 | Surface | When | Notes |
 | --- | --- | --- |
 | HTTP | Default for scripts and apps | Use the helper below or plain `curl` / `fetch` / `requests` |
-| MCP | The client has the TokenLab MCP server | `core` profile has `list_models`, `get_model`, `get_model_pricing`, `create_image`, `edit_image`, `create_video`, `create_music`, `create_3d_model`, `create_speech`, `transcribe_audio`, `upload_file`, `get_task_status`, `cancel_task`, `evaluate_decisions`. World tools (`create_world`, `get_world_status`) need the `full` profile. |
-| SDK | The app already uses the OpenAI SDK | Base URL `https://api.tokenlab.sh/v1`. SDKs cover images and audio. Use HTTP for video, music, 3D, worlds, and System One. |
+| MCP | The client has the TokenLab MCP server | `core` profile has `list_models`, `get_model`, `get_model_pricing`, `create_image`, `edit_image`, `create_video`, `create_music`, `create_3d_model`, `create_speech`, `transcribe_audio`, `upload_file`, `get_task_status`, `cancel_task`, `evaluate_decisions`. |
+| SDK | The app already uses the OpenAI SDK | Base URL `https://api.tokenlab.sh/v1`. SDKs cover images and audio. Use HTTP for video, music, 3D, and System One. |
 
 Helper script, standard library only:
 
@@ -48,7 +48,7 @@ The path is relative to this skill's folder. Other TokenLab skills call it as `.
    - `recommended_request` / `recommended_request_summary`: a known-good starting body.
    - `tokenlab.deliveryAvailability.operations[op]`: which delivery options (`verified`, `official`) have supply for that operation.
 2. **Pick the operation and build the body.** Send `model` always. Send `operation` explicitly when the endpoint takes it (images, video). Do not send `operation` to `/v1/3d/generations`; it infers text-to-3d or image-to-3d from the inputs. Send only fields in `supported_parameters`, with values from the allowed lists. A field that is not listed returns `400 unsupported_parameter`; remove it or pick another model. Do not guess fields from the model name.
-3. **Estimate the cost first.** TokenLab has no dry-run. Read `GET /v1/models/{model}/pricing`. Multiply the price by your quantity (images, seconds, characters, tokens, or requests; `pricing_unit` tells you which). Prices sit in `pricing_details` as `entries`, `formulas`, `unitPriceVariants`, or a credit table, plus `minimumUnitCount` where a minimum applies. `official` is the Official price; `platform` is the Verified price. The default delivery option `Auto` holds the higher amount and charges the route that ran. To force one option, send `X-TokenLab-Delivery-Policy: verified` or `official` (helper: `--delivery`); with no supply in that option the request fails and is not charged. Use the Official price as the upper bound. Tell the user the estimate before a paid video, 3D, or world job, and before any batch.
+3. **Estimate the cost first.** TokenLab has no dry-run. Read `GET /v1/models/{model}/pricing`. Multiply the price by your quantity (images, seconds, characters, tokens, or requests; `pricing_unit` tells you which). Prices sit in `pricing_details` as `entries`, `formulas`, `unitPriceVariants`, or a credit table, plus `minimumUnitCount` where a minimum applies. `official` is the Official price; `platform` is the Verified price. The default delivery option `Auto` holds the higher amount and charges the route that ran. To force one option, send `X-TokenLab-Delivery-Policy: verified` or `official` (helper: `--delivery`); with no supply in that option the request fails and is not charged. Use the Official price as the upper bound. Tell the user the estimate before a paid video or 3D job, and before any batch.
 4. **Provide input media.**
    - Remote inputs must be public `https` URLs that stay valid until the task starts. No private hosts, credentials, fragments, or short-lived signed URLs.
    - A TokenLab result URL from an earlier task (`https://api.tokenlab.sh/v1/media-results/...`) is a valid input. Chain steps this way: generate an image, then animate or edit that URL.
@@ -56,12 +56,12 @@ The path is relative to this skill's folder. Other TokenLab skills call it as `.
    - `POST /v1/files` (`purpose=user_data`, optional `model`) returns a `file_id` for `/v1/images/edits` `images[].file_id`. It is not a general media host for video, music, or 3D.
    - Speech-to-text takes a multipart `file` upload (max 25 MB).
 5. **Call the endpoint.** Save the `x-request-id` response header, the returned `id` / `task_id`, model, and your own job ID before you do anything else.
-6. **Wait for async results.** Video, music, 3D, and worlds are always async. Images and transcriptions can be sync or async; decide from the response, not from the model. A response with `status: "pending"` or `"processing"` is a task:
+6. **Wait for async results.** Video, music, and 3D are always async. Images and transcriptions can be sync or async; decide from the response, not from the model. A response with `status: "pending"` or `"processing"` is a task:
    - Poll `GET /v1/tasks/{id}` every 5–10 s. It serves every task type. Stop at `completed` or `failed`.
    - A status read returns HTTP 200 even when the task failed. Decide from `status`. On failure read `error_details` (`code`, `param`, `message`, `retryable`). `param` names the field to fix.
    - A timeout on your side is not a failure. Keep the task ID and resume polling. Never create a second task because a poll failed or a page refreshed.
    - Cancel only on user request: `DELETE /v1/tasks/{id}`. Only some queued tasks can be cancelled (`400 unsupported_task_cancel`, `409 task_not_cancellable` otherwise).
-7. **Read the result.** Images: `data[].url` (or `b64_json` on a sync request). Video: `video_url`, `video.url`, or `videos[]`. Music: `audio_url` (plus `video_url`, `image_url`, `lyrics` for some models). 3D: `model_url` and format URLs such as `glb_url`. Worlds: `world_marble_url`, `glb_url`, `pano_url`. TTS returns audio bytes. Result URLs stay valid for 30 days; download anything the user needs for longer. Downloads redirect, so follow redirects. A URL can return `502 media_unavailable` for about a minute right after the task completes; wait and try the download again. Do not hand `stream_audio_url` to the user; it is a temporary listening link, not the result.
+7. **Read the result.** Images: `data[].url` (or `b64_json` on a sync request). Video: `video_url`, `video.url`, or `videos[]`. Music: `audio_url` (plus `video_url`, `image_url`, `lyrics` for some models). 3D: `model_url` and format URLs such as `glb_url`. TTS returns audio bytes. Result URLs stay valid for 30 days; download anything the user needs for longer. Downloads redirect, so follow redirects. A URL can return `502 media_unavailable` for about a minute right after the task completes; wait and try the download again. Do not hand `stream_audio_url` to the user; it is a temporary listening link, not the result.
 
 ## Errors
 
@@ -76,7 +76,7 @@ The path is relative to this skill's folder. Other TokenLab skills call it as `.
 | `503 all_channels_failed` / `delivery_tier_unavailable` with `retryable: false` | No supply for this operation and delivery option | Do not repeat. Pick another model that publishes the operation |
 | Task `failed` with `error_details.retryable: true` | Transient upstream failure | One new task is acceptable; it is a new charge |
 
-Retrying a failed generation creates a new task and a new charge. Ask before you retry paid video, 3D, or world jobs.
+Retrying a failed generation creates a new task and a new charge. Ask before you retry paid video or 3D jobs.
 
 ## Quality bar
 
