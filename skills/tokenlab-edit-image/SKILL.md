@@ -31,7 +31,6 @@ Change one thing in an existing image and keep everything else. Pick the model b
 | `image-edit` | `gpt-image-2` | alternative | Edit with an optional mask (not live-tested) |
 | `image-edit` | `p-image-edit` | alternative | Low-cost prompt-only edit |
 | `image-edit` | `ideogram-edit-v3-turbo` | alternative | Masked edit of a marked area (not live-tested) |
-| `image-edit` | `stability-inpaint` | alternative | Masked edit, alternative (not live-tested) |
 | `image-edit` | `bria-rmbg-v2-0` | alternative | Cut out the subject (transparent PNG) |
 | `image-edit` | `ideogram-replace-background-v3-turbo` | alternative | New background, same subject (not live-tested) |
 | `image-edit` | `ideogram-reframe-v3-turbo` | alternative | Extend the frame (outpaint) (not live-tested) |
