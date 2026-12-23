@@ -37,25 +37,22 @@
       "gpt-image-2",
       "p-image-edit",
       "ideogram-edit-v3-turbo",
-      "stability-inpaint",
       "bria-rmbg-v2-0",
       "ideogram-replace-background-v3-turbo",
       "ideogram-reframe-v3-turbo"
     ],
-    "checkedAt": "2026-11-08T03:20:31Z"
+    "checkedAt": "2026-12-23T03:19:57Z"
   },
   "tokenlab-restore-and-upscale": {
     "status": "available",
     "models": [
-      "stability-upscale-fast",
       "topaz-labs-wonder-3-5",
       "bria-image-increase-resolution",
-      "stability-upscale-conservative",
       "p-image-upscale",
       "nano-banana-2",
       "p-image-edit"
     ],
-    "checkedAt": "2026-10-11T21:14:40Z"
+    "checkedAt": "2026-12-23T03:19:57Z"
   },
   "tokenlab-text-in-image": {
     "status": "available",
@@ -91,10 +88,9 @@
       "flux-2-max",
       "seedream-5.0-pro",
       "krea-2-large",
-      "stable-image-ultra",
       "flux-2-klein-9b"
     ],
-    "checkedAt": "2026-10-11T21:14:40Z"
+    "checkedAt": "2026-12-23T03:19:57Z"
   },
   "tokenlab-logos-and-vectors": {
     "status": "available",
@@ -224,25 +220,19 @@
     "status": "available",
     "models": [
       "suno-music",
-      "minimax-music-2.6",
       "stable-audio-3",
-      "stable-audio-3-small-music-text-to-audio",
-      "stable-audio-3-small-sfx-text-to-audio",
-      "stable-audio-3-small-sfx-base-text-to-audio"
+      "stable-audio-3-small-sfx-text-to-audio"
     ],
-    "checkedAt": "2026-10-11T21:14:40Z"
+    "checkedAt": "2026-12-23T03:19:57Z"
   },
   "tokenlab-image-to-3d-asset": {
     "status": "available",
     "models": [
       "tripo-h3.1",
-      "rodin-gen-2",
-      "seed3d-2.0",
-      "tripo-p1.0",
       "meshy-6",
       "tripo-3d-v3-1"
     ],
-    "checkedAt": "2026-10-11T21:14:40Z"
+    "checkedAt": "2026-12-23T03:19:57Z"
   },
   "tokenlab-decisions": {
     "status": "available",

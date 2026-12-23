@@ -25,14 +25,9 @@ Make one downloadable 3D object from an image or a short description. 3D jobs ar
 | Operation | Model | Pick | Use |
 | --- | --- | --- | --- |
 | `image-to-3d` | `tripo-h3.1` | default | Photo or text to a 3D object |
-| `image-to-3d` | `rodin-gen-2` | alternative | Lighter mesh for games or the web |
-| `image-to-3d` | `seed3d-2.0` | alternative | Photo to 3D, alternative (not live-tested) |
-| `image-to-3d` | `tripo-p1.0` | alternative | Alternative (not live-tested) |
 | `image-to-3d` | `meshy-6` | alternative | Alternative (not live-tested) |
 | `text-to-3d` | `tripo-h3.1` | default | Photo or text to a 3D object |
-| `text-to-3d` | `rodin-gen-2` | alternative | Lighter mesh for games or the web |
 | `text-to-3d` | `tripo-3d-v3-1` | alternative | Text to 3D, alternative (not live-tested) |
-| `text-to-3d` | `tripo-p1.0` | alternative | Alternative (not live-tested) |
 | `text-to-3d` | `meshy-6` | alternative | Alternative (not live-tested) |
 
 This list refreshes daily from the live catalog. Preferred models come first; otherwise models are ranked by their 24-hour success rate. Before a call, confirm the model with `GET /v1/models/{model}` and read its price from `GET /v1/models/{model}/pricing`.
