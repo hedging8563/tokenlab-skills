@@ -29,7 +29,6 @@ Make images that look like real photographs. The prompt does most of the work: s
 | `text-to-image` | `flux-2-max` | alternative | Highest-detail hero image (not live-tested) |
 | `text-to-image` | `seedream-5.0-pro` | alternative | Photoreal, alternative look (not live-tested) |
 | `text-to-image` | `krea-2-large` | alternative | Photoreal, alternative look (not live-tested) |
-| `text-to-image` | `stable-image-ultra` | alternative | Photoreal, alternative look (not live-tested) |
 | `text-to-image` | `flux-2-klein-9b` | alternative | Low-cost draft |
 
 This list refreshes daily from the live catalog. Preferred models come first; otherwise models are ranked by their 24-hour success rate. Before a call, confirm the model with `GET /v1/models/{model}` and read its price from `GET /v1/models/{model}/pricing`.
