@@ -26,11 +26,8 @@ Make music and sound from a brief: full songs with lyrics, instrumentals, loops 
 | Operation | Model | Pick | Use |
 | --- | --- | --- | --- |
 | `music` | `suno-music` | default | Song with vocals and lyrics, or instrumental |
-| `music` | `minimax-music-2.6` | alternative | Song, alternative (not live-tested) |
 | `music` | `stable-audio-3` | alternative | Instrumental with length control (not live-tested) |
-| `music` | `stable-audio-3-small-music-text-to-audio` | alternative | Short loop or bed for video |
 | `music` | `stable-audio-3-small-sfx-text-to-audio` | alternative | Sound effect (not live-tested) |
-| `music` | `stable-audio-3-small-sfx-base-text-to-audio` | alternative | Sound effect, alternative (not live-tested) |
 
 This list refreshes daily from the live catalog. Preferred models come first; otherwise models are ranked by their 24-hour success rate. Before a call, confirm the model with `GET /v1/models/{model}` and read its price from `GET /v1/models/{model}/pricing`.
 <!-- tokenlab:models:end -->
