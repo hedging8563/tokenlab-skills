@@ -24,10 +24,8 @@ Make a photo bigger and cleaner without changing what it shows. Upscale and repa
 
 | Operation | Model | Pick | Use |
 | --- | --- | --- | --- |
-| `image-edit` | `stability-upscale-fast` | default | Upscale |
-| `image-edit` | `topaz-labs-wonder-3-5` | alternative | Upscale, alternative (not live-tested) |
+| `image-edit` | `topaz-labs-wonder-3-5` | default | Upscale, alternative (not live-tested) |
 | `image-edit` | `bria-image-increase-resolution` | alternative | Upscale, alternative (not live-tested) |
-| `image-edit` | `stability-upscale-conservative` | alternative | Upscale with a guiding prompt (not live-tested) |
 | `image-edit` | `p-image-upscale` | alternative | Low-cost upscale |
 | `image-edit` | `nano-banana-2` | alternative | Repair damage, fading, or blur before the upscale |
 | `image-edit` | `p-image-edit` | alternative | Low-cost repair |
